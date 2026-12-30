@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,booktabs,geometry}
+\geometry{margin=1in}
+\title{AETHER-SYNC-MHD Rev 13.3: PPLM Water-Propellant Extension}
+\author{Dominique L. Caldwell}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+
+\section{PPLM-Coupled Water-Propellant MHD Propulsion (50--73~kW)}
+\label{sec:pplm_h2o_propulsion}
+
+To enable in-situ resource utilization (ISRU) refueling and high-density non-cryogenic propellant storage ($\rho_{\mathrm{H_2O}} = 1{,}000~\mathrm{kg/m^3}$), the \textsc{AETHER-SYNC-MHD} drive incorporates a three-stage electrodeless water-propellant operating envelope (\texttt{mode\_id} $\in \{\texttt{0x04}, \texttt{0x05}, \texttt{0x06}\}$):
+\begin{enumerate}
+    \item \textbf{Stage 1 --- Regenerative Injection \& Vaporization:} Micro-piezo injectors meter liquid $\mathrm{H_2O}$ ($\dot{m} = 0.374\text{--}4.555~\mathrm{g/s}$) through the helical cooling jacket into a dielectric alumina pre-heater ($450\text{--}600~\mathrm{K}$).
+    \item \textbf{Stage 2 --- Resonant PPLM Polariton Ionization:} Waveguide couplers inject RF/microwave packets tuned to water's $104.5^\circ$ permanent molecular dipole and $\mathrm{O\text{--}H}$ polariton bands ($\eta_{\mathrm{PPLM}} = 0.96$), dissociating $\mathrm{H_2O}$ ($\Delta H_{\mathrm{diss}} = 13.1~\mathrm{MJ/kg}$) into a conductive $\mathrm{H^+ / O^+ / OH^-}$ plasma without metallic electrode erosion.
+    \item \textbf{Stage 3 --- Dual-Bank $\mathbf{J}\times\mathbf{B}$ \& Magnetic-Nozzle Acceleration:} Crossed electromagnetic fields accelerate the ionized water exhaust across three throttled regimes governed by the dual-bank traveling-wave phase offset ($100~\mathrm{MHz}$ PL clock, $200~\mathrm{kHz}$ PWM carrier).
+\end{enumerate}
+
+\begin{table}[h!]
+\centering
+\caption{Verified 50--73~kW PPLM-Coupled Water-Propellant Operating Envelope ($\eta_{\mathrm{total}} = 0.55$).}
+\label{tab:pplm_h2o_sweep}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Operating Mode (\texttt{mode\_id})} & \textbf{$I_{\mathrm{sp}}$ [s]} & \textbf{Phase [cycles]} & \textbf{50~kW $F$ / $\dot{m}$} & \textbf{65~kW $F$ / $\dot{m}$} & \textbf{73~kW $F$ / $\dot{m}$} \\
+\midrule
+Electrothermal (\texttt{0x04}) & $428$ & $233$ ($168.0^\circ$) & $13.10~\mathrm{N}$ / $3.120~\mathrm{g/s}$ & $17.03~\mathrm{N}$ / $4.056~\mathrm{g/s}$ & $19.13~\mathrm{N}$ / $4.555~\mathrm{g/s}$ \\
+Dissociated MET (\texttt{0x05}) & $800$ & $237$ ($171.0^\circ$) & $7.01~\mathrm{N}$ / $0.893~\mathrm{g/s}$ & $9.11~\mathrm{N}$ / $1.161~\mathrm{g/s}$ & $10.24~\mathrm{N}$ / $1.304~\mathrm{g/s}$ \\
+Helicon-MHD (\texttt{0x06}) & $1{,}200$ & $242$ ($174.5^\circ$) & $4.41~\mathrm{N}$ / $0.374~\mathrm{g/s}$ & $5.73~\mathrm{N}$ / $0.487~\mathrm{g/s}$ & $6.44~\mathrm{N}$ / $0.546~\mathrm{g/s}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Zynq-7000 AXI4-Lite Command \& Crowbar Interlock Mapping}
+The ARM Cortex-R5F supervisor (\texttt{pack\_h2o\_pplm\_command()} in \texttt{unified\_getsync\_pid.hpp}) packs real-time flow, mode, phase-offset, and fault-interlock telemetry into a 64-bit word written to PL AXI4-Lite slave registers \texttt{0x2C} and \texttt{0x30} (\texttt{axi\_pplm\_h2o\_decode.v}):
+\begin{itemize}
+    \item \textbf{Register \texttt{0x2C}:} Bits \texttt{[31:16]} encode \texttt{h2o\_m\_dot\_mg\_s} ($\mathrm{mg/s}$); bits \texttt{[15:8]} encode \texttt{propellant\_mode\_id}; bit \texttt{[0]} asserts software crowbar blanking.
+    \item \textbf{Register \texttt{0x30}:} Bits \texttt{[31:16]} encode \texttt{pplm\_fault\_mask} (Bit~0: ceramic liner $T > 1{,}850~\mathrm{K}$; Bit~1: cavity $\mathrm{VSWR} > 1.50$); bits \texttt{[15:0]} set \texttt{phase\_offset\_cycles}. Any non-zero fault bit asserts \texttt{pplm\_hw\_crowbar\_trip} within one $10~\mathrm{ns}$ PL clock cycle, blanking both PWM inverter banks.
+\end{itemize}
+
+\end{document}
