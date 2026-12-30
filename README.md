@@ -1,8 +1,8 @@
 # AETHER-SYNC-MHD
 
 [![CI](https://github.com/domleecald45-lang/AETHER-SYNC-MHD/actions/workflows/ci.yml/badge.svg)](https://github.com/domleecald45-lang/AETHER-SYNC-MHD/actions/workflows/ci.yml)
-[![Release](https://shields.iodomleecald45-lang/AETHER-SYNC-MHD)](https://github.com/domleecald45-lang/AETHER-SYNC-MHD/releases/latest)
-[![DOI](https://zenodo.org10.5281/zenodo.25810521.svg)](https://doi.org10.5281/zenodo.25810521)
+[![Release](https://img.shields.io/github/v/release/domleecald45-lang/AETHER-SYNC-MHD)](https://github.com/domleecald45-lang/AETHER-SYNC-MHD/releases/latest)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25810521.svg)](https://doi.org/10.5281/zenodo.25810521)
 
 Dual-clock Zynq-7000 FPGA and ARM Cortex-R5F propulsion control suite featuring a 50–73 kW PPLM-coupled electrodeless water-propellant MHD operating envelope (`mode_id` `0x04`–`0x06`) and 10 ns hardware crowbar interlocks.
 
