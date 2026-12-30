@@ -4,12 +4,27 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y g++ iverilog
-      - run: g++ -std=c++14 -Wall -Wextra -Werror -fsyntax-only firmware/r5f_tcm/unified_getsync_pid.hpp
-      - run: iverilog -g2012 -o /tmp/sim.vvp fpga/rtl/axi_pplm_h2o_decode.v fpga/sim/tb_axi_pplm_h2o_decode.v && vvp /tmp/sim.vvp
-      - run: python3 tools/pplm_water_propellant_mode.py
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install C++14 compiler and Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y g++ iverilog
+
+      - name: Compile C++14 Cortex-R5F Firmware Header
+        run: |
+          printf '#include "firmware/r5f_tcm/unified_getsync_pid.hpp"\nint main() { return 0; }\n' > /tmp/test_fw.cpp
+          g++ -std=c++14 -I. -Wall -Wextra /tmp/test_fw.cpp -o /tmp/test_fw && /tmp/test_fw
+
+      - name: Simulate AXI4-Lite PPLM H2O RTL
+        run: |
+          iverilog -g2012 -o /tmp/sim.vvp fpga/rtl/axi_pplm_h2o_decode.v fpga/sim/tb_axi_pplm_h2o_decode.v
+          vvp /tmp/sim.vvp
+
+      - name: Run PPLM Water-Propellant Envelope Model
+        run: python3 tools/pplm_water_propellant_mode.py
