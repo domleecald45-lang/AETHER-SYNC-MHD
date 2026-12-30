@@ -1,0 +1,15 @@
+name: Verification CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y g++ iverilog
+      - run: g++ -std=c++14 -Wall -Wextra -Werror -fsyntax-only firmware/r5f_tcm/unified_getsync_pid.hpp
+      - run: iverilog -g2012 -o /tmp/sim.vvp fpga/rtl/axi_pplm_h2o_decode.v fpga/sim/tb_axi_pplm_h2o_decode.v && vvp /tmp/sim.vvp
+      - run: python3 tools/pplm_water_propellant_mode.py
