@@ -1,15 +1,10 @@
 {
   "title": "AETHER-SYNC-MHD: Zynq-7000 + Cortex-R5F Propulsion & PPLM Water-Propellant MHD Suite",
   "upload_type": "software",
-  "description": "Dual-clock Zynq-7000 FPGA and ARM Cortex-R5F propulsion control suite featuring a 50-73 kW PPLM-coupled electrodeless water-propellant MHD operating envelope (mode_id 0x04-0x06) and 10 ns hardware crowbar interlocks.",
+  "description": "Dual-clock Zynq-7000 FPGA and ARM Cortex-R5F propulsion control suite featuring a 50-73 kW PPLM-coupled electrodeless water-propellant MHD operating envelope (mode_id 0x04-0x06) and 10 ns hardware crowbar interlocks. Supported in part by NSF Award PHY-2207134.",
   "creators": [
     {
       "name": "Caldwell, Dominique L."
-    }
-  ],
-  "grants": [
-    {
-      "id": "10.13039/100000001::2207134"
     }
   ],
   "keywords": [

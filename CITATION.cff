@@ -1,7 +1,7 @@
-cff-version: 1.2.0
+cff-version: v13.4.2-pplm-h2o
 message: "If you use this software or hardware specification, please cite it as below."
 title: "AETHER-SYNC-MHD: PPLM-Coupled Water-Propellant MHD Propulsion Suite"
-version: 13.4.0-pplm-h2o
+version: v13.4.2-pplm-h2o
 date-released: 2026-12-30
 authors:
   - family-names: "Caldwell"
