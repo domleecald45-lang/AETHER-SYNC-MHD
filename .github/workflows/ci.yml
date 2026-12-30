@@ -13,8 +13,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install C++14 compiler and Icarus Verilog
-        run: sudo apt-get update && sudo apt-get install -y g++ iverilog
+      - name: Install C++14, Icarus Verilog & NumPy
+        run: sudo apt-get update && sudo apt-get install -y g++ iverilog python3-numpy
 
       - name: Compile C++14 Cortex-R5F Firmware Header
         run: |
